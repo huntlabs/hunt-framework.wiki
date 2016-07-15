@@ -7,26 +7,25 @@
 
  如下是一个基础控制器类的例子。在 Hunt 的默认安装中，所有的控制器都继承了控制器基类
 
-`
-module application.controllers.user;
+`module application.controllers.user;`
 
-import hunt.application;
+`import hunt.application;`
 
-class UserController : Controller
-{
-	///must be here
-	mixin MakeController;
+`class UserController : Controller`
+`{`
 
-	this()
-	{
-		// Constructor code
-		//this.addMiddleware(new UserMiddleware());
-	}
+	`///must be here`
 
-	void showProfile()
-	{
-		response.html("<h1>show profile </h1>");
-	}
-}
+	`mixin MakeController;`
 
-`
+	`this()`
+	`{`
+		`// Constructor code`
+		`//this.addMiddleware(new UserMiddleware());`
+	`}`
+
+	`void showProfile()`
+	`{`
+		`response.html("<h1`>show profile </h1>");`
+	`}`
+`}`
