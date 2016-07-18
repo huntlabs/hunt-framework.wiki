@@ -6,7 +6,7 @@
 * ## 基础使用
 
  
-```csharp
+```D
 
 
 		response.json(JSONValue va);///响应一个json 对象
