@@ -5,7 +5,7 @@
 
 * ## 使用
 
-```csharp
+```D
 
 		auto session = request.getSession();
 		session.set("username", "hello world");
@@ -17,7 +17,7 @@
 
  hunt中默认支持基于文件存储的Session机制；如果需要自定义，可以实现【SessionStorageInterface】接口，并注册到应用中即可，代码如下：
 
-```csharp
+```D
 import hunt.http.sessionstorage;
 
 class RedisSessionStorage : SessionStorageInterface
