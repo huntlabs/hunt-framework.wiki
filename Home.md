@@ -9,9 +9,9 @@
    
    使用dub 创建一个新的项目【hello-dlang】脚本如下。
 ```
-   mkdir hello-dlang
-   cd hello-dlang
-   dub init
+git clone https://github.com/putaolabs/hunt-skeleton.git myproject
+cd myproject
+dub run
 ```
   编辑dub.json文件，在dependencies中添加hunt的依赖
 ```
