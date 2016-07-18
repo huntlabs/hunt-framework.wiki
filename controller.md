@@ -23,10 +23,20 @@ class UserController : Controller
 		//this.addMiddleware(new UserMiddleware());
 	}
 
+	@action
 	void showProfile()
 	{
 		response.html("<h1>show profile </h1>");
 	}
+
+	override bool before() {
+		return super.before;
+	}
+
+	override bool after() {
+		return super.after;
+	}
 }
 
 ```
+在执行action【showProfile】之前会执行before，执行之后会调用after。
