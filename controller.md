@@ -39,4 +39,4 @@ class UserController : Controller
 }
 
 ```
-在执行action【showProfile】之前会执行before，执行之后会调用after。
+在执行action【showProfile】之前会执行before，执行之后会调用after。controller 默认有2个成员变量 request，response；分别是Request Response的实例。
