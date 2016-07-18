@@ -10,7 +10,7 @@
 ```D
 module application.controllers.user;
 
-import hunt.application;
+import hunt;
 
 class UserController : Controller
 {
