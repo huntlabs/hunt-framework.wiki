@@ -7,7 +7,7 @@
 
  在action中可以直接调用如下方法，获取请求的一些信息。
 
-```csharp
+```D
 
 		request.method; //return GET or POST
 		request.path; //return /path/to/request
