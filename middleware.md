@@ -45,7 +45,43 @@ class MiddlewareFactory : AbstractMiddlewareFactory
 	}
 }
 
- auto app = Application.app();
- app.setMiddlewareFactory(new MiddlewareFactory());
+static this()
+{
+    auto app = Application.app();
+    app.setMiddlewareFactory(new MiddlewareFactory());
+}
+```
+
+* 注册controller中间件
+
+注册到controller的中间件，在每一次调用内部action的时候都会执行一遍，注册方法如下。
+
+```csharp
+class UserController : Controller
+{
+	///must be here
+	mixin MakeController;
+
+	this()
+	{
+		// Constructor code
+		this.addMiddleware(new UserMiddleware());
+		this.addMiddleware(new CheckIdMiddleware());
+	}
+.....
+```
+
+* 注册action中间件
+
+以注解的形式注册到action上的中间件，在调用action的时候都会执行一遍；此处注册的是中间件类名，注册方法如下。
+
+```csharp
+
+	@action
+	@middleware(CheckAgeMiddleware.stringof)
+	void showProfile()
+	{
+        }
+.....
 ```
 
