@@ -7,7 +7,7 @@
 
  如下是一个基础控制器类的例子。在 Hunt 的默认安装中，所有的控制器都继承了控制器基类
 
-```csharp
+```D
 module application.controllers.user;
 
 import hunt.application;
