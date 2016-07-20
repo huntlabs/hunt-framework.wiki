@@ -73,5 +73,16 @@ here is footer html viile
 </html>
 ```
 
+# render file in controller #
+```D
+ this.view.setLayout!"layouts/main.dhtml"();	
+ this.view.test = "viile";
+ this.view.username = "viile";
+ this.view.header = "donglei header";
+ this.view.footer = "footer";
+ this.render!"content.dhtml"();
+```
+
+
 # More #
 more infomation please click [temple](https://github.com/dymk/temple)
