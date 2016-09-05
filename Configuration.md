@@ -1,0 +1,39 @@
+application.conf
+```conf
+config.time_zone = Asia/Shanghai
+config.encoding = utf-8
+config.default_language = zh-cn
+
+http.worker_processes = 4
+
+http.keepalive = true
+http.keepalive_timeout = 30
+
+http.addr = 0.0.0.0
+http.port = 80
+http.timeout = 30
+
+http.ssl = true
+http.ssl_cert = 
+http.ssl_key = 
+
+cookie.prefix = hunt_
+cookie.expire = 3600
+
+route.group = domain admin.huntframework.com admin
+route.group = path api api
+
+log.level = WARNING
+log.file = logs/huntframework.log
+
+# Development settings
+[dev]
+http.ip = 10.1.11.1
+http.port = 80
+
+log.level = INFO
+
+# Production settings
+[prod]
+log.level = ERROR
+```
