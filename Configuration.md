@@ -1,8 +1,8 @@
 application.conf
 ```conf
-config.time_zone = Asia/Shanghai
-config.encoding = utf-8
 config.default_language = zh-cn
+config.encoding = utf-8
+config.time_zone = Asia/Shanghai
 
 http.worker_processes = 4
 
@@ -17,6 +17,7 @@ http.ssl = true
 http.ssl_cert = 
 http.ssl_key = 
 
+cookie.domain = .huntframework.com
 cookie.prefix = hunt_
 cookie.expire = 3600
 
