@@ -29,8 +29,14 @@ log.file = logs/huntframework.log
 
 # Development settings
 [dev]
-http.ip = 10.1.11.1
+http.addr = 10.1.11.1
 http.port = 80
+
+memcache.host = 127.0.0.1
+memcache.port = 11211
+
+redis.host = 127.0.0.1
+redis.port = 6379
 
 log.level = INFO
 
