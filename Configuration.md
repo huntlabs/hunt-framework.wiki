@@ -6,14 +6,14 @@ config.time_zone = Asia/Shanghai
 
 http.worker_processes = 4
 
-http.keepalive = true
+http.keepalive = yes
 http.keepalive_timeout = 30
 
 http.addr = 0.0.0.0
 http.port = 80
 http.timeout = 30
 
-http.ssl = true
+http.ssl = no
 http.ssl_cert = 
 http.ssl_key = 
 
