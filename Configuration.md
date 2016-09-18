@@ -4,7 +4,7 @@ config.default_language = zh-cn
 config.encoding = utf-8
 config.time_zone = Asia/Shanghai
 
-http.worker_processes = 4
+http.worker_threads = 4
 
 http.keepalive = yes
 http.keepalive_timeout = 30
