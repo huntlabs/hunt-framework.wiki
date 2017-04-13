@@ -1,7 +1,22 @@
 # Router
 ## Config:
-The router confgig path is: <br/>
-$$EXEPATH/config/routes.conf. <br/>
-The Config is line Config: <br/>
-Method    path     controller.method <br/>
-Note:
+default route config file is:
+```bash
+config/routes
+```
+config is unix-like file design, example:
+```bash
+GET    /        index.index
+```
+PS: this mean is position to index Controller's index action.
+
+if you want use advanced method, allow bind domain & directory go to config/application.conf find this option:
+```conf
+route.groups = admin:directory:admincp, api:domain:api.example.com
+```
+
+you have create groups config files:
+```bash
+config/admin.routes
+config/api.routes
+```
