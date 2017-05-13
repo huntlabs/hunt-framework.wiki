@@ -12,7 +12,7 @@ PS: this mean is position to index Controller's index action.
 
 if you want use advanced method, allow bind domain & directory go to config/application.conf find this option:
 ```conf
-route.groups = admin:directory:admincp, api:domain:api.example.com
+route.groups = admin:path:admincp, api:domain:api.example.com
 ```
 
 you have create groups config files:
