@@ -1,3 +1,6 @@
+# Config file
+config/application.conf
+```conf
 application.name=MYSITE
 application.baseUrl=http://localhost:8080/
 application.defaultCookieDomain=.example.com
@@ -65,3 +68,4 @@ mail.smtp.port=2500
 mail.smtp.protocol=smtps
 mail.smtp.user =
 mail.smtp.password =
+```
