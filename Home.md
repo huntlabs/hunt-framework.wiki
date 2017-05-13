@@ -9,19 +9,19 @@
    
    使用dub 创建一个新的项目【hello-dlang】脚本如下。
 ```
-git clone https://github.com/putaolabs/hunt-skeleton.git myproject
+git clone https://github.com/huntlabs/hunt-skeleton.git myproject
 cd myproject
-dub run
+dub run -v
 ```
   编辑dub.json文件，在dependencies中添加hunt的依赖
 ```
-"hunt": "~>0.2.8"
+"hunt": "~>0.7.1"
 ```
 
 * step 3 编译运行 
 
 ```
-dub run
+dub run -v
 ```
 
 * 更多的使用请参考 hunt example样例
