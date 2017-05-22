@@ -16,13 +16,14 @@ class IpFilterMiddleware : IMiddleware{
 	override string name() {
 		return IpFilterMiddleware.stringof;
 	}
-        //返回true继续执行以后代码,false 终止执行
-	override bool onProcess(Request req,Response res) {
+        //返回Response对象继续执行以后就不会访问到 Action 方法了，直接执行返回的 response 对象并且终止后面一切操作，对用户的请求进行拦截
+	override Response onProcess(Request req,Response res) {
 		if(req.clientIp == "10.1.11.31")
 		{
-			return true;
+			res.setHttpError(403);
+			return res;
 		}
-		return false;
+		return null;
 	}
 }
 
@@ -68,7 +69,7 @@ class UserController : Controller
 		this.addMiddleware(new UserMiddleware());
 		this.addMiddleware(new CheckIdMiddleware());
 	}
-.....
+}
 ```
 
 * 注册action中间件
@@ -78,10 +79,10 @@ class UserController : Controller
 ```D
 
 	@action
-	@middleware(CheckAgeMiddleware.stringof)
+	@middleware("CheckAgeMiddleware")
 	void showProfile()
 	{
         }
-.....
+
 ```
 
