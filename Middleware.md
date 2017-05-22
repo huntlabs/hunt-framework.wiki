@@ -8,7 +8,7 @@
  所有的中间件都要集成IMiddleware 并实现name和onProcess方法。假如只允许客户端IP=="10.1.11.31"才能访问，其他的都禁止；如下所示：
 
 ```D
-import hunt.application.middleware;
+import hunt;
 
 ///ip filter
 class IpFilterMiddleware : IMiddleware{
