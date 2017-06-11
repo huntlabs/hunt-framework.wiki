@@ -85,4 +85,3 @@ here is footer html viile
 
 
 # More #
-more infomation please click [temple](https://github.com/dymk/temple)
