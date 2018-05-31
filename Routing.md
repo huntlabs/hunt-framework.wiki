@@ -6,7 +6,10 @@ config/routes
 ```
 config is unix-like file design, example:
 ```bash
-GET    /        index.index
+GET    /                 index.index
+GET    /users            user.list
+GET    /user/{id}        user.detail
+GET    /user/{id<\d+>}   user.detail
 ```
 PS: this mean is position to index Controller's index action.
 
