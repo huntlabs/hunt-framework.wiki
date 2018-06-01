@@ -14,37 +14,34 @@ import hunt;
 
 class UserController : Controller
 {
-	// must be here
-	mixin MakeController;
+   // must be here
+   mixin MakeController;
 
-	this()
-	{
-		// Constructor code
-		this.addMiddleware(new UserMiddleware());  // 中间件注入
-	}
+   this() {
+      // Constructor code
+      this.addMiddleware(new UserMiddleware());  // 中间件注入
+   }
 
-	// 通过@Action标识动作
-	@Action
-	string profile()
-	{
-		return "show profile.";
-	}
+   // 通过@Action标识动作
+   @Action
+   string profile() {
+      return "show profile.";
+   }
 
-    // 方法名以Action结尾时，可自动识别为动作
-	Response loginAction()
-	{
-    		return new Response("login...");
-        }
+   // 方法名以Action结尾时，可自动识别为动作
+   Response loginAction() {
+      return new Response("login...");
+   }
 
-	// 在Action执行之前被调用
-	override bool before() {
-		return super.before();
-	}
+   // 在Action执行之前被调用
+   override bool before() {
+      return super.before();
+   }
 
-	// 在Action执行之后被调用
-	override bool after() {
-		return super.after();
-	}
+   // 在Action执行之后被调用
+   override bool after() {
+      return super.after();
+   }
 }
 
 ```
