@@ -22,13 +22,14 @@ GET    /user/{id<\d+>}   user.detail
 *		/home						index.show
 GET		/home						index.index
 ```
+
 3. 默认静态路径`/`
 Router会根据情况自动添加以下路由，默认将`wwwroot`目录做为静态文件路径。
 ```
 GET		/						staticDir:wwwroot
 ```
 
-4）Index文件搜索
+4. Index文件搜索
 如果路由路径未完全匹配上Controller上的Action方法，则转去搜索静态文件，文件格式为`路径+默认静态文件`。默认静态文件如下：
 ```
 index.html, index.htm, default.html, default.htm, home.html
