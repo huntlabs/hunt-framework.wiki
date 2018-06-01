@@ -1,3 +1,5 @@
+# App configuration
+
 ## test.config
 ```conf
 app.name = Hunt
