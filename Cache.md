@@ -11,7 +11,7 @@ cache.storage = memory
 redis:
 ```bash
 cache.storage = redis
-cache.args = "127.0.0.1:6379"
+cache.args = 127.0.0.1:6379
 ```
 # cache
 ````d
