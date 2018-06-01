@@ -33,7 +33,7 @@ auto cache = UCache.CreateUCache();
 
 //string
 cache.put("test" , "test");
-string val = cache.get!string("test");
+string val = cache.get("test");
 
 //student.
 Student stu1;
@@ -58,7 +58,7 @@ void index()
 {
     cache.put("a", "AAA")
 
-    response.html(cache.get!string("a"));
+    response.html(cache.get("a"));
 }
 ```
 
@@ -68,5 +68,5 @@ import hunt;
 import std.stdio : writeln;
 
 Application.getInstace().cache.put("a", "Hello world!");
-writeln(Application.getInstace().cache.get!string("a"));
+writeln(Application.getInstace().cache.get("a"));
 ```
