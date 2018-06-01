@@ -32,7 +32,7 @@ class Grade
 auto cache = UCache.CreateUCache();
 
 //string
-cache.put!string("test" , "test");
+cache.put("test" , "test");
 string val = cache.get!string("test");
 
 //student.
@@ -40,7 +40,7 @@ Student stu1;
 stu1.ID = 1;
 stu1.name = "tom";
 stu1.address = "Tianlin Road 1016";
-cache.put!Student("tom" , stu1);
+cache.put("tom" , stu1);
 auto stu = cache.get!Student("tom");
 
 //Grade
@@ -48,7 +48,7 @@ Grade grade = new Grade();
 grade.gradeLevel = 12;
 grade.gradeName = "13";
 grade.arrStu ~= stu1;
-cache.put!Grade("13" , grade);
+cache.put("13" , grade);
 auto grade1 = cache.get!Grade("13");
 ````
 # Use cache in Controller
@@ -56,7 +56,7 @@ auto grade1 = cache.get!Grade("13");
 @Action
 void index()
 {
-    cache.put!string("a", "AAA")
+    cache.put("a", "AAA")
 
     response.html(cache.get!string("a"));
 }
@@ -67,6 +67,6 @@ void index()
 import hunt;
 import std.stdio : writeln;
 
-Application.getInstace().cache.put!string("a", "Hello world!");
+Application.getInstace().cache.put("a", "Hello world!");
 writeln(Application.getInstace().cache.get!string("a"));
 ```
