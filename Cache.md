@@ -67,6 +67,7 @@ void index()
 import hunt;
 import std.stdio : writeln;
 
-Application.getInstace().cache.put("a", "Hello world!");
-writeln(Application.getInstace().cache.get("a"));
+app.cache.put("a", "Hello world!");
+
+writeln(app.cache.get("a"));
 ```
