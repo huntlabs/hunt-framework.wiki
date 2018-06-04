@@ -37,7 +37,7 @@ assert(config.ver == "1.0", config.time);
 assert(config.buildMode == "release", config.name);
 ```
 
-## A sample configuration file in an application 
+## A sample configuration file
 config/application.conf
 ```conf
 hunt.application.name = MYSITE
