@@ -7,7 +7,7 @@ hunt.application.baseUrl = http://localhost:8080/
 hunt.application.defaultCookieDomain = .example.com
 hunt.application.defaultLanguage = zh-CN
 hunt.application.languages = zh-CN,en-US
-hunt.application.secret = AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+hunt.application.secret = ASDF0123456789
 hunt.application.encoding = UTF-8
 hunt.application.staticFileCacheMinutes = 30
 
@@ -37,6 +37,7 @@ hunt.redis.timeout = 0
 
 hunt.http.address=0.0.0.0
 hunt.http.port=8080
+hunt.http.path=wwwroot/
 hunt.http.workerThreads=4
 hunt.http.cacheControl=0
 hunt.http.ioThreads = 
@@ -51,11 +52,11 @@ hunt.https.keyStoreType=PKCS12
 hunt.https.keyStorePassword=secret
 
 
-hunt.log.level=DEBUG
-hunt.log.path=
-hunt.log.file=
-hunt.log.maxSize = 8M
-hunt.log.maxNum=10
+hunt.logging.level=DEBUG
+hunt.logging.path=
+hunt.logging.file=
+hunt.logging.maxSize = 8M
+hunt.logging.maxNum=10
 
 hunt.upload.path=attachments/
 hunt.upload.maxSize=4096000
