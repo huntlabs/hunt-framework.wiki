@@ -32,7 +32,7 @@ class HelloController : Controller
 
 ## Request和Response
 
-Controller have two property request and response，look: [Request](https://github.com/huntlabs/hunt/wiki/request)和[Response](https://github.com/huntlabs/hunt/wiki/response)。
+Controller have two property request and response，look: [Request](https://github.com/huntlabs/hunt/wiki/request) and [Response](https://github.com/huntlabs/hunt/wiki/response)。
 
 
 ## Action return types
