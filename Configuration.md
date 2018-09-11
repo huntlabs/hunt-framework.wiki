@@ -4,7 +4,6 @@ config/application.conf
 ```conf
 hunt.application.name = MYSITE
 hunt.application.baseUrl = http://localhost:8080/
-hunt.application.defaultCookieDomain = .example.com
 hunt.application.defaultLanguage = zh-CN
 hunt.application.languages = zh-CN,en-US
 hunt.application.secret = ASDF0123456789
@@ -18,6 +17,12 @@ hunt.session.path = ./storage/sessions/
 hunt.session.prefix = huntsession_
 hunt.session.expire = 3600
 hunt.session.args =
+
+hunt.cookie.domain = .huntframework.com
+hunt.cookie.path = /
+hunt.cookie.expires = 3600
+hunt.cookie.httpOnly = false
+hunt.cookie.secure = false
 
 hunt.cache.storage = memory
 hunt.cache.prefix = huntcache_
@@ -101,6 +106,6 @@ hunt.view.ext = .html
 ## Get config item value
 
 ```D
-// get hunt.http.path value
-string path = app.config.http.path;
+// get hunt.http.path value use app() to get Application object
+string path = app().config.http.path;
 ```
