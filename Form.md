@@ -2,7 +2,9 @@
 
 ```D
 module app.form.LoginForm;
- 
+
+import hunt;
+
 class LoginForm : Form
 {
     string username;
