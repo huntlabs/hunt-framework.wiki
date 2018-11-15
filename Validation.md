@@ -2,7 +2,7 @@
 
 #### Define Object
 ```
-  To use Form Validation, a subclass must inherit from the *Form* and mixin *MakeValid*,such as :
+  To use Form Validation, a subclass must inherit from the 'Form' and mixin 'MakeValid',such as :
 ```
 ```
 class User : Form
