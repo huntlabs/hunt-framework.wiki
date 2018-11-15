@@ -2,7 +2,7 @@
 
 ### Define Object
 ```
-  To use Form Validation, a subclass must inherit from the `Form ` and mixin `MakeValid`,such as :
+  To use Form Validation, a subclass must inherit from the `Form` and mixin `MakeValid`,such as :
 ```
 ```
 class User : Form
@@ -44,7 +44,7 @@ class User : Form
 	auto context = user.getResult();
         assert(context.isValid == false);
         /// error message
-        assert(context.json() = "{"addr":"may not be empty","id":"must be less than or equal to 10","male":"must be male","name":"must match [\\w+]"}")
+        assert(context.json() = `{"addr":"may not be empty","id":"must be less than or equal to 10","male":"must be male","name":"must match [\\w+]"}`)
 ```
 
 ## Entity
