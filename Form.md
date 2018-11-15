@@ -1,6 +1,8 @@
 ## Custom form model
 
 ```D
+module app.form.LoginForm;
+ 
 class LoginForm : Form
 {
     string username;
