@@ -1,10 +1,10 @@
 ## Form
 
 #### Define Object
-```
+```D
   To use Form Validation, a subclass must inherit from the 'Form' and mixin 'MakeValid',such as :
 ```
-```
+```D
 class User : Form
 {
 	mixin MakeValid;
@@ -31,7 +31,7 @@ class User : Form
 }
 ```
 #### Do Valid
-```
+```D
         /// init object
         auto user = new User();
 	user.id = 11;
