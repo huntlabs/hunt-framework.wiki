@@ -12,8 +12,7 @@ class LoginForm : Form
     @Length(6,20)
     string username;
     
-    @Min(8)
-    @Max(16)
+    @Length(8,16)
     string password;
 }
 ```
@@ -24,12 +23,11 @@ class LoginForm : Form
 @Action
 string login(LoginForm loginForm)
 {
-    loginForm.doValid();
-    auto result = loginForm.getResult();
+    auto result = loginForm.valid();
     // TODO
     if(!result.isValid)
     {
-       logError("Valid error message : " ,result.json());
+       logError("Valid error message : " ,result.messages());
     }
 }
 ```
