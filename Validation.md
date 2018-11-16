@@ -1,50 +1,13 @@
-## Form
-
-#### Define Object
-```D
-  To use Form Validation, a subclass must inherit from the 'Form' and mixin 'MakeValid',such as :
-```
-```D
-class User : Form
-{
-	mixin MakeValid;
-
-	@Min(2)
-	@Max(10)
-	int id;
-
-	@Pattern(r"[\w+]")
-	@Length(4,10)
-	string name;
-
-	@Email
-	string email;
-
-	@NotEmpty
-	string addr;
-
-	@AssertTrue("must be true")
-	bool male;
-
-	@Range(18,30)
-	int age;
-}
-```
-#### Do Valid
-```D
-        /// init object
-        auto user = new User();
-	user.id = 11;
-	user.name = "001";
-	user.email = "gaoxincheng@putao.com";
-	user.age = 18;
-        ///  to do valid by call 'valid' function and return result
-	auto result = user.valid();
-        assert(context.isValid == false);
-        /// error message
-        assert(context.messages() = `["addr":"may not be empty","id":"must be less than or equal to 10","male":"must be male","name":"must match [\\w+]"]`)
-```
-
-## Entity
-
-TODO
+### Annotation
+* Max  : Check that the character sequence (e.g. string) validated represents a number, and has a value
+   less than or equal to the maximum value specified.
+* Min  : Check that the character sequence (e.g. string) being validated represents a number, and has a value
+   more than or equal to the minimum value specified.
+* NotBlank : Check that a character sequence is not 'null' nor empty after removing any leading or trailing whitespace.
+* Email : Checks that a given character sequence (e.g. string) is a well-formed email address.
+* AssertFalse : Validates that the value passed is false.
+* AssertTrue : Validates that the value passed is true.
+* Size(min,max) : Check that the length of an array is between *min* and *max*.
+* Length(min,max) : Check that the character sequence length is between *min* and *max*.
+* Range(min,max) : Check that the value of filed is between *min* and *max*.
+* Pattern : Check that the character sequence (e.g. string) is match the specified regular expression.
