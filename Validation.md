@@ -17,10 +17,10 @@ class User : Form
 	@Length(4,10)
 	string name;
 
-	@Email()
+	@Email
 	string email;
 
-	@NotEmpty()
+	@NotEmpty
 	string addr;
 
 	@AssertTrue("must be true")
@@ -38,13 +38,11 @@ class User : Form
 	user.name = "001";
 	user.email = "gaoxincheng@putao.com";
 	user.age = 18;
-        /// call `doValid` to make valid
-	user.doValid();
-        ///  You can get result by function `getResult` 
-	auto context = user.getResult();
+        ///  to do valid by call 'valid' function and return result
+	auto result = user.valid();
         assert(context.isValid == false);
         /// error message
-        assert(context.json() = `{"addr":"may not be empty","id":"must be less than or equal to 10","male":"must be male","name":"must match [\\w+]"}`)
+        assert(context.messages() = `["addr":"may not be empty","id":"must be less than or equal to 10","male":"must be male","name":"must match [\\w+]"]`)
 ```
 
 ## Entity
