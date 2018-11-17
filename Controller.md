@@ -30,7 +30,7 @@ class HelloController : Controller
 
 ```
 
-## Request和Response
+## Request and Response
 
 Controller have two property request and response，look: [Request](https://github.com/huntlabs/hunt/wiki/request) and [Response](https://github.com/huntlabs/hunt/wiki/response)。
 
