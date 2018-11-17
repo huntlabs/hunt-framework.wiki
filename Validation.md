@@ -1,4 +1,4 @@
-### Annotation
+## Annotation based
 * Max(*value*)  : Check that the character sequence (e.g. string) validated represents a number, and has a value
    less than or equal to the maximum value specified.
 * Min(*value*)  : Check that the character sequence (e.g. string) being validated represents a number, and has a value
@@ -11,3 +11,31 @@
 * Length(*min*,*max*) : Check that the character sequence length is between *min* and *max*.
 * Range(*min*,*max*) : Check that the value of filed is between *min* and *max*.
 * Pattern(*pattern*) : Check that the character sequence (e.g. string) is match the specified regular expression.
+
+## Example
+
+```D
+import hunt.validation;
+
+class User : Valid
+{
+    @Legnth(6, 32)
+    string username;
+
+    @Range(18, 32)
+    int age;
+
+    @email()
+    string email;
+}
+
+void main()
+{
+    User user = new Form;
+    auto result = user.valid();
+    if (result.isValid() == false)
+    {
+        // dump result.messages()
+    }
+}
+```
