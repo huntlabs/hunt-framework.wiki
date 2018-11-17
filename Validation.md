@@ -32,7 +32,13 @@ class User : Valid
 void main()
 {
     User user = new Form;
+
+    user.username = "Brian";
+    user.age = 18;
+    user.email = "zoujiaqing@gmail.com";
+
     auto result = user.valid();
+
     if (result.isValid() == false)
     {
         // dump result.messages()
