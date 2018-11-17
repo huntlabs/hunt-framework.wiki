@@ -41,7 +41,11 @@ void main()
 
     if (result.isValid() == false)
     {
-        // dump result.messages()
+        import std.stdio : writeln;
+        foreach(key, message; result.messages())
+        {
+            writeln("%s: %s", key, message);
+        }
     }
 }
 ```
