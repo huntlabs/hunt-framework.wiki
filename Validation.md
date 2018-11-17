@@ -31,7 +31,7 @@ class User : Valid
 
 void main()
 {
-    User user = new Form;
+    auto user = new User;
 
     user.username = "Brian";
     user.age = 18;
