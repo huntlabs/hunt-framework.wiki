@@ -7,7 +7,7 @@ import hunt;
 
 class LoginForm : Form
 {
-    mixin MakeValid;
+    mixin MakeForm;
      
     @Length(6,20)
     string username;
