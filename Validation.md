@@ -1,16 +1,16 @@
 ## Annotation based
-* Max(*value*)  : Check that the character sequence (e.g. string) validated represents a number, and has a value
+* Max(*value*,*message*)  : Check that the character sequence (e.g. string) validated represents a number, and has a value
    less than or equal to the maximum value specified.
-* Min(*value*)  : Check that the character sequence (e.g. string) being validated represents a number, and has a value
+* Min(*value*,*message*)  : Check that the character sequence (e.g. string) being validated represents a number, and has a value
    more than or equal to the minimum value specified.
-* NotBlank : Check that a character sequence is not 'null' nor empty after removing any leading or trailing whitespace.
+* NotBlank(*message*) : Check that a character sequence is not 'null' nor empty after removing any leading or trailing whitespace.
 * Email : Checks that a given character sequence (e.g. string) is a well-formed email address.
-* AssertFalse : Validates that the value passed is false.
-* AssertTrue : Validates that the value passed is true.
-* Size(*min*,*max*) : Check that the length of an array is between *min* and *max*.
-* Length(*min*,*max*) : Check that the character sequence length is between *min* and *max*.
-* Range(*min*,*max*) : Check that the value of filed is between *min* and *max*.
-* Pattern(*pattern*) : Check that the character sequence (e.g. string) is match the specified regular expression.
+* AssertFalse(*message*) : Validates that the value passed is false.
+* AssertTrue(*message*) : Validates that the value passed is true.
+* Size(*min*,*max*,*message*) : Check that the length of an array is between *min* and *max*.
+* Length(*min*,*max*,*message*) : Check that the character sequence length is between *min* and *max*.
+* Range(*min*,*max*,*message*) : Check that the value of filed is between *min* and *max*.
+* Pattern(*pattern*,*message*) : Check that the character sequence (e.g. string) is match the specified regular expression.
 
 ## Example
 
