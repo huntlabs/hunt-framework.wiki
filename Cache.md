@@ -15,6 +15,8 @@ cache.args = 127.0.0.1:6379
 ```
 # cache
 ````d
+import hunt.cache;
+
 struct Student
 {
 	ulong 		ID;
@@ -64,7 +66,8 @@ void index()
 
 # Use cache object in other code
 ```D
-import hunt;
+import hunt.framework;
+
 import std.stdio : writeln;
 
 app.cache.put("a", "Hello world!");
