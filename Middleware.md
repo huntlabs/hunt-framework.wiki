@@ -29,27 +29,18 @@ class IpFilterMiddleware : IMiddleware{
 
 ```
 
-* ## 定义中间件
+* ## 应用中间件
 
- * 注册全局中间件
+ * 注册全局分组中间件
 
-   首先集成AbstractMiddlewareFactory类实现getMiddlewares方法，全局中间件再此处注册；并将此工厂类注册到应用中。
- 
+在每一次调用该组的的action的时候都会执行一遍，注册方法如下。
+
 ```D
-class MiddlewareFactory : AbstractMiddlewareFactory
+import hunt.framework;   
+void main()
 {
-	override IMiddleware[] getMiddlewares()
-	{
-		IMiddleware[] _list;
-		_list ~= new IpFilterMiddleware();
-		return _list;
-	}
-}
-
-static this()
-{
-    auto app = Application.app();
-    app.setMiddlewareFactory(new MiddlewareFactory());
+    //default admin api
+    app().addGroupMiddleware("default" , new IpFilterMiddleware());
 }
 ```
 
@@ -71,18 +62,3 @@ class UserController : Controller
 	}
 }
 ```
-
-* 注册action中间件
-
-以注解的形式注册到action上的中间件，在调用action的时候都会执行一遍；此处注册的是中间件类名，注册方法如下。
-
-```D
-
-	@action
-	@middleware("CheckAgeMiddleware")
-	void showProfile()
-	{
-        }
-
-```
-
