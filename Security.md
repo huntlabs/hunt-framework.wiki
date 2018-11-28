@@ -54,7 +54,9 @@ void main()
     @Action 
     string login()
     {   
-        app().accessManager.addUser(1);        
+        auto u = app().accessManager.user;
+        if( u is null)
+           app().accessManager.addUser(1);        
         return "login ok";
     }
 ```
