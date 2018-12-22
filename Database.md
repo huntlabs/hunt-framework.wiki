@@ -8,12 +8,11 @@ set values:
 ```conf
 hunt.database.default.driver=postgresql
 hunt.database.default.host=127.0.0.1
-hunt.database.default.port=2345
+hunt.database.default.port=5432
 hunt.database.default.database=test
 hunt.database.default.username=root
 hunt.database.default.password=
 hunt.database.default.charset=utf8
-hunt.database.default.prefix=
 ```
 
 ## Create model ##
@@ -29,8 +28,10 @@ module app.model.User;
 import entity;
 
 @Table("users")
-class Users : Entity
+class User
 {
+    mixin MakeModel;
+
     @AutoIncrement
     @PrimaryKey
     int id;
@@ -56,7 +57,7 @@ import app.model.User;
 
 import entity;
 
-class UsersRepository : EntityRepository!(Users, int)
+class UsersRepository : EntityRepository!(User, int)
 {
 }
 ```
