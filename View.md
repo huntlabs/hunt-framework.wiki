@@ -26,6 +26,7 @@ result:
 <div>Hello, Brian!</div>
 ```
 
+## Syntax
 
 ##### Default delimiters:
 
