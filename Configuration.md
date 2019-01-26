@@ -1,3 +1,9 @@
+## Get config item value
+
+```D
+// get hunt.upload.maxSize value use config() function
+long uploadMaxSize = config().upload.maxSize;
+```
 
 ## Hunt application config file
 config/application.conf
@@ -101,11 +107,4 @@ hunt.mail.smtp.password =
 hunt.view.path = ./views/
 hunt.view.ext = .html
 
-```
-
-## Get config item value
-
-```D
-// get hunt.upload.maxSize value use config() function
-long uploadMaxSize = config().upload.maxSize;
 ```
