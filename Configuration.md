@@ -106,6 +106,6 @@ hunt.view.ext = .html
 ## Get config item value
 
 ```D
-// get hunt.http.path value use app() to get Application object
-string path = app().config.http.path;
+// get hunt.upload.maxSize value use config() function
+long uploadMaxSize = config().upload.maxSize;
 ```
