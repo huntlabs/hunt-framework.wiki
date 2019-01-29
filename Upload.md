@@ -1,23 +1,53 @@
-1. File upload
-```d
-@Action string upload() {
-		string result;
+## File upload
+```D
+    @Action
+    string upload()
+    {
+        string message;
 
         if (request.hasFile("file1"))
         {
-        	auto file = request.file("file1");
-            
-            // Origin name: file.getName()
-            // name: file.getSubmittedFileName()
-            // path: file.getFile()
-            
-        	result = "successed";
+            auto file = request.file("file1");
+
+            if (file.isValid())
+            {
+                // File save path: file.path()
+                // Origin name: file.originalName()
+                // File extension: file.extension()
+                // File mimetype: file.mimeType()
+
+                if (file.store("uploads/myfile.zip"))
+                {
+                    message = "upload is successed";
+                }
+                else
+                {
+
+                    message = "save as error";
+                }
+            }
+            else
+            {
+                message = "file is not valid";
+            }
         }
         else
         {
-        	result = "failed";
+            message = "not get this file";
         }
 
-        return result;
-}
+        return message;
+    }
+```
+
+## More api for Request
+```D
+// get avatar input file object
+UploadedFile file = request.file("avatar");
+
+// get photos object array
+UploadedFile[] photos = request.files("photos");
+
+// get all uploaded file objects
+UploadedFile[] files = request.allFiles();
 ```
