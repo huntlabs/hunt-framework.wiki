@@ -1,10 +1,11 @@
 # Config
 application.conf
 
-if hunt.zipkin.imfhost is set , then active to upload spans by imfclient.
+
 ```
-hunt.zipkin.imfhost = 127.0.0.1
-hunt.zipkin.imfport = 3004
+hunt.trace.enable = true
+hunt.trace.service.host = 127.0.0.1
+hunt.trace.service.port = 3004
 ```
 
 # b3-propagation
