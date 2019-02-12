@@ -1,8 +1,8 @@
-## Get config item value
+## Get Config item value
 
 ```D
-// get hunt.upload.maxSize value use config() function
-long uploadMaxSize = config().upload.maxSize;
+// get hunt.upload.maxSize value use Config() function
+long uploadMaxSize = Config().upload.maxSize;
 ```
 
 ## Hunt application config file
