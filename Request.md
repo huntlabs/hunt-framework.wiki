@@ -1,11 +1,11 @@
-# 请求Request
-* ## 简介
+# Request Request
+* ## Introduction
 
- 返回的是一个Http 请求对象，
+Returning an Http request object,
 
-* ## 基础使用
+* ## Basic use
 
- 在action中可以直接调用如下方法，获取请求的一些信息。
+In the action, you can directly call the following method to get some information about the request.
 
 ```D
 request.method; //return GET or POST
@@ -24,4 +24,4 @@ request.clientIp; ///
 
 ```
 
-更多的使用方法请参考hunt框架下的【source/hunt/http/request.d】文件
+For more usage, please refer to the [source/hunt/http/request.d] file under the hunt framework.
