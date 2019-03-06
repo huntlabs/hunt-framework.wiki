@@ -1,11 +1,11 @@
-# 中间件Middleware
-* ## 简介
+# Middleware
+## Introduction
 
- HTTP 中间件为过滤访问你的应用的 HTTP 请求提供了一个方便的机制。
+ HTTP middleware provides a convenient mechanism for filtering HTTP requests to your application.
 
-* ## 定义中间件
+* ## Defining middleware
 
- 所有的中间件都要集成IMiddleware 并实现name和onProcess方法。假如只允许客户端IP=="10.1.11.31"才能访问，其他的都禁止；如下所示：
+ All middleware must integrate IMiddleware and implement the name and onProcess methods. If only client IP=="10.1.11.31" is allowed to access, the others are forbidden; as shown below:
 
 ```D
 import hunt;
@@ -29,11 +29,11 @@ class IpFilterMiddleware : IMiddleware{
 
 ```
 
-* ## 应用中间件
+## Use middleware
 
- * 注册全局分组中间件
+ * Register global grouping middleware
 
-在每一次调用该组的的action的时候都会执行一遍，注册方法如下。
+It will be executed every time the action of the group is called. The registration method is as follows.
 
 ```D
 import hunt.framework;   
@@ -44,9 +44,9 @@ void main()
 }
 ```
 
-* 注册controller中间件
+* Register controller middleware
 
-注册到controller的中间件，在每一次调用内部action的时候都会执行一遍，注册方法如下。
+The middleware registered to the controller is executed every time the internal action is called. The registration method is as follows.
 
 ```D
 class UserController : Controller
