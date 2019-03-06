@@ -1,20 +1,57 @@
-# 响应Response
-* ## 简介
+# Response
+* ## Introduction
 
-Http 响应对象
+Http response object.
 
-* ## 基础使用
+* ## Basic used
 
 ```D
-response.json(JSONValue va);///响应一个json 对象
-response.json(json_string);///响应json string
-response.plain("just text");///纯文本
-		///链式访问
-response.html("<h1>show profile </h1>")
+@Action
+Response myaction1()
+{
+    auto user = new User;
+    user.id = 9;
+    user.name = "zoujiaqing";
+
+    return new JsonResponse(user); // respond to a json object
+}
+
+@Action
+Response myaction2()
+{
+    JSONValue j;
+
+    // ...
+
+    response.setJson(JSONValue j); // respond to a json object
+    return response;
+}
+
+@Action
+Response myaction3()
+{
+    return response.plain("just text"); // return string text
+}
+
+@Action
+Response myaction4()
+{
+    return response.html("<h1>show profile </h1>"); // return html
+}
+
+
+@Action
+Response myaction5()
+{
+    // chained access
+    response.html("<h1>show profile </h1>")
 	.setCookie("name", "value", 10000)
 	.setCookie("name1", "value", 10000, "/path")
 	.setCookie("name2", "value", 10000)
 		.setHeader("X-Custom-Info", "hello world");
+
+    return response;
+}
 ```
 
-更多的使用方法请参考hunt框架下的【source/hunt/http/response.d】文件
+For more usage, please refer to the [source/hunt/http/response.d] file under the hunt framework.
