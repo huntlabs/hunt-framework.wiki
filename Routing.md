@@ -1,59 +1,59 @@
 # Router
 
-## 路径定义规则
-1. 基本规则
+## path definition rules
+Basic rule
 ```conf
 #
-# [GET,POST,PUT...]    path    controller.method
+# [GET,POST,PUT...] path controller.method
 #
 ```
-举例：
+Example:
 ```conf
-GET    /                 index.index
-GET    /users            user.list
-GET    /user/{id}        user.detail
-GET    /user/{id<\d+>}   user.detail
+GET / index.index
+GET /users user.list
+GET /user/{id} user.detail
+GET /user/{id<\d+>} user.detail
 ```
 
-2. 路径唯一
+2. The path is unique
 
-定义的路径不能有二义性
+The defined path cannot be ambiguous
 
 ```conf
-# 以下条目存在冲突
-*		/home						index.show
-GET		/home						index.index
+#The following entry conflicts
+* /home index.show
+GET /home index.index
 ```
 
-3. 默认静态路径`/`
+3. Default static path `/`
 
-Router会根据情况自动添加以下路由，默认将`wwwroot`目录做为静态文件路径。
-
-```
-GET		/						staticDir:wwwroot
-```
-
-4. Index文件搜索
-
-如果路由路径未完全匹配上Controller上的Action方法，则转去搜索静态文件，文件格式为`路径+默认静态文件`。默认静态文件如下：
+The Router automatically adds the following routes according to the situation. By default, the `wwwroot` directory is used as the static file path.
 
 ```
-index.html, index.htm, default.html, default.htm, home.html
+GET / staticDir: wwwroot
 ```
 
-## 默认配置文件
-default route config file is:
+4. Index file search
+
+If the routing path does not exactly match the Action method on the Controller, go to Search for a static file with the file format `path + default static file `. The default static file is as follows:
+
+```
+Index.html, index.htm, default.html, default.htm, home.html
+```
+
+## Default Profile
+Default route config file is:
 ```bash
 config/routes
 ```
 
-## 分组路由
-if you want use advanced method, allow bind domain & directory go to config/application.conf find this option:
+## Packet Routing
+If you want use advanced method, allow bind domain & directory go to config/application.conf find this option:
 ```conf
 route.groups = admin:path:admincp, api:domain:api.example.com
 ```
 
-you have create groups config files:
+You have create groups config files:
 ```bash
 config/admin.routes
 config/api.routes
