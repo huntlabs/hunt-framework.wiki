@@ -3,7 +3,7 @@
 ```D
 module app.form.LoginForm;
 
-import hunt;
+import hunt.framework;
 
 class LoginForm : Form
 {
