@@ -10,7 +10,7 @@ my-template.html:
 <div>Hello, {{ name }}!</div>
 ```
 
-Dlang code:
+DLang code:
 ```D
 @Action
 string test()
