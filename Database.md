@@ -1,3 +1,8 @@
+## Add dependency for dub exec command
+```bash
+dub add hunt-entity
+```
+
 ## Config ##
 config file in hunt:
 ```bash
