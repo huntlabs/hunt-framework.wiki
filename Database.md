@@ -18,9 +18,10 @@ hunt.database.default.database=test
 hunt.database.default.username=root
 hunt.database.default.password=
 hunt.database.default.charset=utf8
+hunt.database.default.enabled=true
 ```
 
-## Create model ##
+## Create model
 source file:
 ```bash
 source/app/model/User.d
@@ -30,10 +31,10 @@ source code:
 ```D
 module app.model.User;
 
-import entity;
+import hunt.entity;
 
 @Table("users")
-class User
+class User : Model
 {
     mixin MakeModel;
 
@@ -47,7 +48,7 @@ class User
 }
 ```
 
-## Create Repository ##
+## Create Repository
 Easy query result, we need to create UserRepository.
 source file:
 ```bash
@@ -67,7 +68,7 @@ class UsersRepository : EntityRepository!(User, int)
 }
 ```
 
-## Query database result ##
+## Query database result
 
 easy to query.
 ```D
@@ -78,7 +79,7 @@ auto user = repository.findById( id );
 easy to delete.
 ```D
 auto repository = new UserRepository;
-repository.remove( id );
+repository.removeById( id );
 ```
 
 easy to insert.
