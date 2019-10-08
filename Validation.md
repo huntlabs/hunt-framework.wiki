@@ -21,7 +21,7 @@ class User : Valid
 {
     mixin MakeValid;
 
-    @Legnth(6, 32,"length must be between {{min}} and {{max}}")
+    @Length(6, 32,"length must be between {{min}} and {{max}}")
     string username;
 
     @Range(18, 32)
