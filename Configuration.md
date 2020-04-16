@@ -1,140 +1,51 @@
-## Get ApplicationConfig item value
-
-> Item value reference file [ApplicationConfig.d](https://github.com/huntlabs/hunt-framework/blob/master/source/hunt/framework/config/ApplicationConfig.d#L41)
-```D
-import hunt.framework.Simplify;
-// Get upload.maxSize value use config() function
-long uploadMaxSize = config().upload.maxSize;
-```
-
-## Application config file
-config/application.conf
+# Get config item value
+## General framework configuration file
+> config/application.conf
 ```conf
-# Application
-application.name = MYSITE
-application.baseUrl = http://localhost:8080
-application.defaultCookieDomain = .localhost
-application.defaultLanguage = en-us
-application.languages = en-us, zh-cn
-application.secret = ABCDEF0123456789
-application.encoding = UTF-8
-application.staticFileCacheMinutes = 30
-
-# Route
-# route.groups = admin:directory:admincp, api:domain:api.example.com
-
-# HTTP
-http.address = 0.0.0.0
-http.port = 8080
-http.workerThreads = 4
-http.cacheControl = 0
-http.ioThreads = 
-http.keepAliveTimeOut=
-
-# HTTPS
-https.enabled = false
-https.privateKey = privkey.pem
-https.certKey = cert.pem
-https.protocol = "TLS";
-https.keyStore = keystore.p12
-https.keyStoreType = PKCS12
-https.keyStorePassword = secret
-
-# Session
-session.enabled = false
-session.storage = redis
-session.prefix = session:
-session.expire = 3600
-
-# Cache
-cache.enabled = false
-# memory, redis
-cache.adapter = redis
-cache.prefix = cache:
-cache.expire = 3600
-cache.useSecondLevelCache = false
-
-# Redis
-redis.enabled = false
-redis.prefix = app:
-redis.host = 127.0.0.1
-redis.port = 6379
-redis.database = 0
-redis.password = 
-redis.timeout = 0
-
-# Redis pool
-redis.pool.enabled = false
-redis.pool.maxWait = 5000
-redis.pool.maxIdle = 50
-redis.pool.minIdle = 5
-
-# Redis cluster
-redis.cluster.enabled = false
-redis.cluster.nodes = 127.0.0.1:6379, 127.0.0.1:6380, 127.0.0.1:6381
-
-# Shiro
-shiro.enabled = false
-shiro.storage = memory
-
-# RabbitMQ
-rabbitmq.enabled = false
-rabbitmq.host = localhost
-rabbitmq.port = 5672
-rabbitmq.username = admin
-rabbitmq.password = 123456
-
-# off, info, warning, fatal, error / critical
-# default: debug / all / trace, 
-logging.level = all
-logging.path =
-logging.file =
-logging.maxSize = 8M
-logging.maxNum = 10
-
 # Upload
 upload.path = attachments/
 upload.maxSize = 4096000
+```
 
-# Cron
-cron.noon = 0 0 12 * * ?
+```D
+import hunt.framework.Simplify;
 
-# Date & Time
-date.format = yyyy-mm-dd
-date.timeZone = Asia/Shanghai
+long uploadMaxSize = config().upload.maxSize;
+```
+> More item value reference file [ApplicationConfig.d](https://github.com/huntlabs/hunt-framework/blob/master/source/hunt/framework/config/ApplicationConfig.d#L41)
 
-# Database
-database.enabled = true
-database.driver = mysql
-database.host = 10.1.223.62
-database.port = 3306
-database.database = test
-database.username = dev-user
-database.password = putao.123
-database.charset = utf8mb4
-database.prefix =
+***
 
-# Database pool
-database.pool.name =
-database.pool.minIdle = 5
-database.pool.idleTimeout = 30000
-database.pool.maxConnection = 20
-database.pool.minConnection = 5
-database.pool.maxPoolSize = 20
-database.pool.minPoolSize = 20
-database.pool.maxLifetime = 2000000
-database.pool.connectionTimeout = 30000
+## Custom configuration file
+### First step: configuration file
+> The custom _test.conf_ file is in the _config/_ directory
+```
+setting.welcome= hello
+```
+### Second step: configuration mapping
+> The custom _TestConfig.d_ file is in the _source/app/config/_ directory
+```D
+module app.config.TestConfig;
 
-# Mail
-mail.smtp.host = smtp.gmail.com
-mail.smtp.channel =
-mail.smtp.port = 2500
-mail.smtp.protocol = smtps
-mail.smtp.user =
-mail.smtp.password =
+import hunt.util.Configuration;
 
-# View
-view.path = ./resources/views/
-view.ext = .html
-view.cacheEnabled = true
+@ConfigurationFile("test") // Consistent with conf file name
+class TestConfig
+{
+    SettingConfig setting;
+}
+
+struct SettingConfig
+{
+    string welcome;
+}
+```
+### Third step : how to use
+
+```D
+import hunt.framework.Simplify;
+import app.config.TestConfig;
+
+auto testConfig = configManager().load!TestConfig();
+string welcome = testConfig.setting.welcome;
 ```
