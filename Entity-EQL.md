@@ -1,5 +1,10 @@
 # EQL Example
 
+## Enable database configure
+> config/application.conf
+```
+database.enabled = true
+```
 ## Model
 ```
 module app.model.TestModel;
