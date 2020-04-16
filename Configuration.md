@@ -1,110 +1,140 @@
-## Get Config item value
+## Get ApplicationConfig item value
 
+> Item value reference file [ApplicationConfig.d](https://github.com/huntlabs/hunt-framework/blob/master/source/hunt/framework/config/ApplicationConfig.d#L41)
 ```D
-// get hunt.upload.maxSize value use Config() function
-long uploadMaxSize = Config().upload.maxSize;
+import hunt.framework.Simplify;
+// Get upload.maxSize value use config() function
+long uploadMaxSize = config().upload.maxSize;
 ```
 
-## Hunt application config file
+## Application config file
 config/application.conf
 ```conf
-hunt.application.name = MYSITE
-hunt.application.baseUrl = http://localhost:8080/
-hunt.application.defaultLanguage = zh-CN
-hunt.application.languages = zh-CN,en-US
-hunt.application.secret = ASDF0123456789
-hunt.application.encoding = UTF-8
-hunt.application.staticFileCacheMinutes = 30
+# Application
+application.name = MYSITE
+application.baseUrl = http://localhost:8080
+application.defaultCookieDomain = .localhost
+application.defaultLanguage = en-us
+application.languages = en-us, zh-cn
+application.secret = ABCDEF0123456789
+application.encoding = UTF-8
+application.staticFileCacheMinutes = 30
 
-# hunt.route.groups = admin:directory:admincp, api:domain:api.example.com
+# Route
+# route.groups = admin:directory:admincp, api:domain:api.example.com
 
-hunt.session.storage = file
-hunt.session.path = ./storage/sessions/
-hunt.session.prefix = huntsession_
-hunt.session.expire = 3600
-hunt.session.args =
+# HTTP
+http.address = 0.0.0.0
+http.port = 8080
+http.workerThreads = 4
+http.cacheControl = 0
+http.ioThreads = 
+http.keepAliveTimeOut=
 
-hunt.cookie.domain = .huntframework.com
-hunt.cookie.path = /
-hunt.cookie.expires = 3600
-hunt.cookie.httpOnly = false
-hunt.cookie.secure = false
+# HTTPS
+https.enabled = false
+https.privateKey = privkey.pem
+https.certKey = cert.pem
+https.protocol = "TLS";
+https.keyStore = keystore.p12
+https.keyStoreType = PKCS12
+https.keyStorePassword = secret
 
-hunt.cache.storage = memory
-hunt.cache.prefix = huntcache_
-hunt.cache.expire = 3600
-hunt.cache.args =
-hunt.cache.enableL2 = 
+# Session
+session.enabled = false
+session.storage = redis
+session.prefix = session:
+session.expire = 3600
 
-hunt.memcache.enabled = true
-hunt.memcache.servers = 127.0.0.1:11211
+# Cache
+cache.enabled = false
+# memory, redis
+cache.adapter = redis
+cache.prefix = cache:
+cache.expire = 3600
+cache.useSecondLevelCache = false
 
-hunt.redis.enabled = true
-hunt.redis.host = 127.0.0.1
-hunt.redis.port = 6379
-hunt.redis.database = 0
-hunt.redis.password = ""
-hunt.redis.timeout = 0
+# Redis
+redis.enabled = false
+redis.prefix = app:
+redis.host = 127.0.0.1
+redis.port = 6379
+redis.database = 0
+redis.password = 
+redis.timeout = 0
 
-hunt.http.address=0.0.0.0
-hunt.http.port=8080
-hunt.http.path=wwwroot/
-hunt.http.workerThreads=4
-hunt.http.cacheControl=0
-hunt.http.ioThreads = 
-hunt.http.keepAliveTimeOut=
+# Redis pool
+redis.pool.enabled = false
+redis.pool.maxWait = 5000
+redis.pool.maxIdle = 50
+redis.pool.minIdle = 5
 
-hunt.https.enabled=false
-#hunt.https.privateKey=privkey.pem
-#hunt.https.certKey=cert.pem
-hunt.https.protocol = "TLS";
-hunt.https.keyStore=keystore.p12
-hunt.https.keyStoreType=PKCS12
-hunt.https.keyStorePassword=secret
+# Redis cluster
+redis.cluster.enabled = false
+redis.cluster.nodes = 127.0.0.1:6379, 127.0.0.1:6380, 127.0.0.1:6381
 
+# Shiro
+shiro.enabled = false
+shiro.storage = memory
 
-hunt.logging.level=DEBUG
-hunt.logging.path=
-hunt.logging.file=
-hunt.logging.maxSize = 8M
-hunt.logging.maxNum=10
+# RabbitMQ
+rabbitmq.enabled = false
+rabbitmq.host = localhost
+rabbitmq.port = 5672
+rabbitmq.username = admin
+rabbitmq.password = 123456
 
-hunt.upload.path=attachments/
-hunt.upload.maxSize=4096000
+# off, info, warning, fatal, error / critical
+# default: debug / all / trace, 
+logging.level = all
+logging.path =
+logging.file =
+logging.maxSize = 8M
+logging.maxNum = 10
 
-hunt.cron.noon=0 0 12 * * ?
+# Upload
+upload.path = attachments/
+upload.maxSize = 4096000
 
-hunt.date.format=yyyy-mm-dd
-hunt.date.timeZone=Asia/Shanghai
+# Cron
+cron.noon = 0 0 12 * * ?
 
-hunt.database.default.driver=postgresql
-hunt.database.default.host=127.0.0.1
-hunt.database.default.port=2345
-hunt.database.default.database=test
-hunt.database.default.username=root
-hunt.database.default.password=
-hunt.database.default.charset=utf8
-hunt.database.default.prefix=
-hunt.database.default.enabled=false
+# Date & Time
+date.format = yyyy-mm-dd
+date.timeZone = Asia/Shanghai
 
-hunt.database.pool.name=
-hunt.database.pool.minIdle=5
-hunt.database.pool.idleTimeout=30000
-hunt.database.pool.maxConnection=20
-hunt.database.pool.minConnection=5
-hunt.database.pool.maxPoolSize=20
-hunt.database.pool.minPoolSize=20
-hunt.database.pool.maxLifetime=2000000
-hunt.database.pool.connectionTimeout=30000
+# Database
+database.enabled = true
+database.driver = mysql
+database.host = 10.1.223.62
+database.port = 3306
+database.database = test
+database.username = dev-user
+database.password = putao.123
+database.charset = utf8mb4
+database.prefix =
 
-hunt.mail.smtp.host = smtp.gmail.com
-hunt.mail.smtp.channel =
-hunt.mail.smtp.port=2500
-hunt.mail.smtp.protocol=smtps
-hunt.mail.smtp.user =
-hunt.mail.smtp.password =
+# Database pool
+database.pool.name =
+database.pool.minIdle = 5
+database.pool.idleTimeout = 30000
+database.pool.maxConnection = 20
+database.pool.minConnection = 5
+database.pool.maxPoolSize = 20
+database.pool.minPoolSize = 20
+database.pool.maxLifetime = 2000000
+database.pool.connectionTimeout = 30000
 
-hunt.view.path = ./views/
-hunt.view.ext = .html
+# Mail
+mail.smtp.host = smtp.gmail.com
+mail.smtp.channel =
+mail.smtp.port = 2500
+mail.smtp.protocol = smtps
+mail.smtp.user =
+mail.smtp.password =
 
+# View
+view.path = ./resources/views/
+view.ext = .html
+view.cacheEnabled = true
 ```
