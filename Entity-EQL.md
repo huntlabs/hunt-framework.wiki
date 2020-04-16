@@ -2,11 +2,11 @@
 
 ## Enable database configure
 > config/application.conf
-```
+```conf
 database.enabled = true
 ```
 ## Model
-```
+```d
 module app.model.TestModel;
 import hunt.entity;
 
@@ -27,7 +27,7 @@ class User : Model
 ```
 
 ## Repository
-```
+```d
 module app.repository.TestRepository;
 
 import hunt.framework;
