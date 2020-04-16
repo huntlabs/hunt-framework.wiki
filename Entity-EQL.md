@@ -7,7 +7,7 @@ database.enabled = true
 ```
 ## Model
 ```d
-module app.model.TestModel;
+module app.model.User;
 import hunt.entity;
 
 @Table("user")
@@ -28,13 +28,13 @@ class User : Model
 
 ## Repository
 ```d
-module app.repository.TestRepository;
+module app.repository.UserRepository;
 
 import hunt.framework;
 import hunt.entity.repository;
-import app.model.TestModel;
+import app.model.User;
 
-class UserRepository : EntityRepository!(User, int)
+class UserRepository: EntityRepository!(User, int)
 {
     this() {
         // defaultEntityManager() Ensure to use the same manager
