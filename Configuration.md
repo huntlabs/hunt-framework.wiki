@@ -1,5 +1,5 @@
 # Get config item value
-## General framework configuration file
+## 1. General framework configuration file
 > config/application.conf
 ```conf
 # Upload
@@ -16,13 +16,13 @@ long uploadMaxSize = config().upload.maxSize;
 
 ***
 
-## Custom configuration file
-### First step: configuration file
+## 2. Custom configuration file
+### step1: configuration file
 > The custom _test.conf_ file is in the _config/_ directory
 ```
 setting.welcome= hello
 ```
-### Second step: configuration mapping
+### step2: configuration mapping
 > The custom _TestConfig.d_ file is in the _source/app/config/_ directory
 ```D
 module app.config.TestConfig;
@@ -40,7 +40,7 @@ struct SettingConfig
     string welcome;
 }
 ```
-### Third step : how to use
+### step3 : how to use
 
 ```D
 import hunt.framework.Simplify;
