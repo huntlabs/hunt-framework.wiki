@@ -1,76 +1,78 @@
 # Cache
-Support memory / redis / memcache / rocksdb
 
-# Config
-application.conf
+## 1. General Cache
+> Support:  memory & redis
+
+### step1. To configure cache
+> application.conf
 
 memory:
 ```bash
-cache.storage = memory
+cache.enabled = true
+cache.adapter = memory
+cache.prefix = cache:
+cache.expire = 3600
+cache.useSecondLevelCache = false
 ```
 redis:
 ```bash
-cache.storage = redis
-cache.args = 127.0.0.1:6379
+cache.enabled = true
+cache.adapter = redis
+cache.prefix = cache:
+cache.expire = 3600
+cache.useSecondLevelCache = false
+
+# Redis
+redis.enabled = true
+redis.prefix = app:
+redis.host = 127.0.0.1
+redis.port = 6379
+redis.database = 0
+redis.password = 
+redis.timeout = 0
 ```
-# cache
+## setp2. How to use cahe
 ````d
-import hunt.cache;
+module app.TestCache;
 
-struct Student
-{
-	ulong 		ID;
-	string 		name;
-	string		address;
-}
-
-class Grade
-{
-	int 		gradeLevel;
-	string  	gradeName;
-	Student[]	arrStu;
-}
-
-auto cache = UCache.CreateUCache();
-
-//string
-cache.put("test" , "test");
-string val = cache.get("test");
-
-//student.
-Student stu1;
-stu1.ID = 1;
-stu1.name = "tom";
-stu1.address = "Tianlin Road 1016";
-cache.put("tom" , stu1);
-auto stu = cache.get!Student("tom");
-
-//Grade
-Grade grade = new Grade();
-grade.gradeLevel = 12;
-grade.gradeName = "13";
-grade.arrStu ~= stu1;
-cache.put("13" , grade);
-auto grade1 = cache.get!Grade("13");
-````
-# Use cache in Controller
-```D
-@Action
-void index()
-{
-    cache.put("a", "AAA")
-
-    response.html(cache.get("a"));
-}
-```
-
-# Use cache object in other code
-```D
 import hunt.framework;
 
-import std.stdio : writeln;
+class TestCache
+{
+    void set()
+    {
+        // Set string
+        Application.instance().cache().set("test", "1", 60);
 
-app.cache.put("a", "Hello world!");
+        // Set Struct
+        TestStruct testStruct;
+        testStruct.id = 1;
+        testStruct.name = "test";
+        Application.instance().cache().set("testStruct", testStruct, 60);
+    }
 
-writeln(app.cache.get("a"));
-```
+    void get()
+    {
+        string str = Application.instance().cache().get("test");
+        TestStruct testStruct = Application.instance().cache().get!TestStruct("testStruct");
+    }
+
+    void has()
+    {
+        bool isExist1 = Application.instance().cache().hasKey("test");
+        bool isExist2 = Application.instance().cache().hasKey("testStruct");
+    }
+
+    void remove()
+    {
+        bool isSuccess1 = Application.instance().cache().remove("test");
+        bool isSuccess2 = Application.instance().cache().remove("testStruct");
+    }
+}
+
+struct TestStruct
+{
+    int id;
+    string name;
+}
+````
