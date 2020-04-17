@@ -31,7 +31,7 @@ redis.database = 0
 redis.password = 
 redis.timeout = 0
 ```
-## setp2. How to use cahe
+### setp2. How to use
 ````d
 module app.TestCache;
 
@@ -76,3 +76,48 @@ struct TestStruct
     string name;
 }
 ````
+## 2. Redis Pool
+### step1. To configure redis
+```bash
+# Redis
+redis.enabled = true
+redis.prefix = app:
+redis.host = 127.0.0.1
+redis.port = 6379
+redis.database = 0
+redis.password = 
+redis.timeout = 0
+
+# Redis pool
+redis.pool.enabled = true
+redis.pool.maxWait = 5000
+redis.pool.maxIdle = 50
+redis.pool.minIdle = 5
+```
+### step2. How to use cahe
+```D
+module app.RedisCache;
+
+import hunt.framework;
+import hunt.Long;
+
+class RedisCache
+{
+    void set()
+    {
+        Application.instance().redis().set("test", "1");
+        Application.instance().redis().expire("test", 60);
+        Long result = Application.instance().redis().setnx("test1", "success");
+        result.longValue();// result 1
+        Long result1 = Application.instance().redis().setnx("test1", "success");
+        result1.longValue();// result 0
+    }
+
+    void get()
+    {
+        string str = Application.instance().redis().get("test");
+        Long result = Application.instance().redis().ttl("test");
+        result.longValue(); // ttl second
+    }
+}
+```
