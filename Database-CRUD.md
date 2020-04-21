@@ -74,6 +74,7 @@ easy to query.
 ```D
 auto repository = new UserRepository;
 auto user = repository.findById( id );
+
 ```
 
 easy to delete.
@@ -89,6 +90,14 @@ User user = new User;
 user.name = "Brian";
 user.email = "zoujiaqing@gmail.com";
 auto user = repository.save( user );
+repository.insert( user );
+```
 
-logDebug(user.id);
+easy to update.
+```D
+auto repository = new UserRepository;
+auto user = repository.findById( id );
+user.name = "Brian1";
+repository.save( user );
+repository.update( user );
 ```
