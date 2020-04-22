@@ -55,7 +55,7 @@ foreach(header; response.headers())
 // First header
 string[] headers = response.headers("content-type");
 
-// Response cookie
+// All cookie
 foreach(cookie; response.cookies())
 {
     writeln("name："~cookie.getName());
