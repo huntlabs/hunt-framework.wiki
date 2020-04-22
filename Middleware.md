@@ -8,10 +8,10 @@
  All middleware must integrate IMiddleware and implement the name and onProcess methods. If only client IP=="10.1.11.31" is allowed to access, the others are forbidden; as shown below:
 
 ```D
-import hunt;
+import hunt.framework.application.MiddlewareInterface;
 
 ///ip filter
-class IpFilterMiddleware : IMiddleware{
+class IpFilterMiddleware : MiddlewareInterface{
 
 	override string name() {
 		return IpFilterMiddleware.stringof;
