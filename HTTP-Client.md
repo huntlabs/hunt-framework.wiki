@@ -46,6 +46,9 @@ void main()
 
 ## Response
 ```D
+// Http status code
+printf("status code: %d", response.getStatus());
+
 // All header
 foreach(header; response.headers())
 {
