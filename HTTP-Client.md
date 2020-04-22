@@ -43,3 +43,27 @@ void main()
     writeln(res.asString());
 }
 ```
+
+## Response
+```D
+// All header
+foreach(header; response.headers())
+{
+    writeln("Response Header "~header.getName()~" : "~header.getValue()~"");
+    writeln("\r\n");
+}
+// First header
+string[] headers = response.headers("content-type");
+
+// Response cookie
+foreach(cookie; response.cookies())
+{
+    writeln("name："~cookie.getName());
+    writeln("value："~cookie.getValue());
+    writeln("cookieString："~cookie.toString());
+    writeln("\r\n");
+}
+
+```
+
+
