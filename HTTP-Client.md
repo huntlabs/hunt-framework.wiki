@@ -1,5 +1,5 @@
-# HTTP Client Example
-## 1. Get Example
+# HTTP Client
+## 1. Get
 ```D
 import std.stdio;
 import std.json;
@@ -17,7 +17,7 @@ void main()
     HttpBody res = response.getBody();
     writeln(res.asString());
 ```
-## 2. Post Example
+## 2. Post
 ```D
 import std.stdio;
 import std.json;
