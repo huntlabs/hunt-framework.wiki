@@ -72,13 +72,17 @@ class UsersRepository : EntityRepository!(User, int)
 
 easy to query.
 ```D
+int id = 100;
+string name = "hunt";
 auto repository = new UserRepository;
 auto user = repository.findById( id );
-
+import hunt.entity.domain.Condition;
+auto user1 = repository.find(new Condition("%s = %s AND %s = %s", repository.Field.id, id, repository.Field.name, name));
 ```
 
 easy to delete.
 ```D
+int id = 100;
 auto repository = new UserRepository;
 repository.removeById( id );
 ```
@@ -87,7 +91,7 @@ easy to insert.
 ```D
 auto repository = new UserRepository;
 User user = new User;
-user.name = "Brian";
+user.name = "Hunt";
 user.email = "zoujiaqing@gmail.com";
 auto user = repository.save( user );
 repository.insert( user );
@@ -95,9 +99,10 @@ repository.insert( user );
 
 easy to update.
 ```D
+int id = 100;
 auto repository = new UserRepository;
 auto user = repository.findById( id );
-user.name = "Brian1";
+user.name = "Hunt-framework";
 repository.save( user );
 repository.update( user );
 ```
