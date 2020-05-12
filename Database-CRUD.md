@@ -76,6 +76,7 @@ int id = 100;
 string name = "hunt";
 auto repository = new UserRepository;
 auto user = repository.findById( id );
+
 import hunt.entity.domain.Condition;
 auto user1 = repository.find(new Condition("%s = %s AND %s = %s", repository.Field.id, id, repository.Field.name, name));
 ```
