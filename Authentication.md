@@ -1,72 +1,69 @@
-# Security
-* ## 简介
+# Role-based authorization
 
- 为后台验证，提供基于用户、角色、权限的简易对接接口，**权限即时更新**。
+See https://github.com/dicoth/dicoth
 
-* ## 定义数据代理
+### Define a AuthorizingRealm
+```d
+class AdminCmsRealm : AuthorizingRealm {
+    override
+    bool supports(AuthenticationToken token) {
+        JwtToken jt = cast(JwtToken)token;
+        return jt !is null;
+    }
 
+    override protected AuthenticationInfo doGetAuthenticationInfo(AuthenticationToken token) {
+        string tokenString = token.getPrincipal();
+        string username = JwtUtil.getUsername(tokenString);
 
+        // To retrieve the user info from username 
 
-```D
-import hunt.framework.security.acl;
+        // Valid the user using JWT 
+        if(JwtUtil.verify(tokenString, username, userModel.password)) {
+                SimpleAuthenticationInfo info = new SimpleAuthenticationInfo(userModel, credentials, getName());
+                return info;
+        } else {
+            throw new WrongPasswordException(username);
+        }
+    }
 
-class MyAuthenticateProxy:AuthenticateProxy
-{
-	Role[] getAllRoles()
-	{
-		auto role = new Role(1 , "admin");
-		role.addPermissionIds(1);
-		return [role];
-	}
+    override protected AuthorizationInfo doGetAuthorizationInfo(PrincipalCollection principals) {        
+        User user = cast(User) principals.getPrimaryPrincipal();
+        if(user is null) {
+            warning("no principals");
+            return null;
+        }
 
-	Permission[] getAllPermissions()
-	{
-		auto per = new Permission(1 , "index.index" , "首页");
-		return [per];
-	}
+        SimpleAuthorizationInfo info = new SimpleAuthorizationInfo();
 
-	User[] getAllUsers(int[] userIds)
-	{
-		auto user = new User(1);
-		user.addRoleIds(1);
-		return [ user ];
-	}
+        // To retrieve all the roles for the user from database
+        Role[] userRoles = roleRep.getUserRoles(user.id);
+        ....
+        // Recording the permissions based on each role
+        foreach(Role r; userRoles) {
+            // roles
+            info.addRole(r.name);
+
+            // permissions
+            info.addStringPermission("*");              // for administrator
+            info.addStringPermission("permission");     // specific permission
+        }
+        return info;
+    }
 }
 ```
 
-* ## 注册数据代理及中间件 
+### Add a new AuthServiceProvider
 
-```D
-import hunt.framework; 
-import hunt.framework.security.acl;
-  
-void main()
+```d
+class DicothAuthServiceProvider : AuthServiceProvider
 {
-    //default admin api
-    app().accessManager.initAuthenticateProxy(new MyAuthenticateProxy());
-    app().addGroupMiddleware(new AuthenticateMiddleware("index.login"));
+    override void register() {
+        serviceContainer().register!(AuthorizingRealm, AdminCmsRealm).newInstance;
+    }
 }
 ```
 
-* ## 验证通过设置
-
-```D
-    @Action 
-    string login()
-    {   
-        auto u = app().accessManager.user;
-        if( u is null)
-           app().accessManager.addUser(1);        
-        return "login ok";
-    }
-```
-* ## 权限修改刷新
-当涉及有权限操作更新时，必须调用该接口。则系统会在下次检测权限时重新加载所有权限、所有角色、当前有效的用户，即数据代理。
-```D
-    @Action 
-    string refresh()
-    {   
-        app().accessManager.refresh();        
-        return "modify suc";
-    }
+### Register the AuthServiceProvider
+```d
+app.register!DicothAuthServiceProvider; 
 ```
