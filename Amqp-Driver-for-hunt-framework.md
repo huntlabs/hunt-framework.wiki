@@ -1,5 +1,5 @@
 
-## 1. General Cache
+## 1. General Amqp
 > Support:  memory & redis
 
 ### step1. To configure cache
