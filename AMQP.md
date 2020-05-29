@@ -1,4 +1,3 @@
-# Cache
 
 ## 1. General Cache
 > Support:  memory & redis
