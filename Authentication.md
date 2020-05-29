@@ -96,3 +96,19 @@ override Response onProcess(Request request, Response response) {
     return new RedirectResponse(request, url("system.user.login", null, "admin"));
 }    
 ```
+
+### Logout
+
+```d
+@Action Response logout() {
+    string sessionId = request.cookie("ShiroSessionId");
+    Subject subject = SecurityUtils.newSubject(sessionId, request.host()); 
+    subject.logout();
+
+    Cookie sessionCookieToken = new Cookie("__auth_token__","",0);
+
+    return new RedirectResponse(this.request(), "/")
+            .withCookie(sessionCookieToken);
+    
+}
+```
