@@ -2,7 +2,7 @@
 
 See https://github.com/dicoth/dicoth
 
-### Define a AuthorizingRealm
+### Define a Realm for authorizing
 ```d
 class AdminCmsRealm : AuthorizingRealm {
     override
@@ -53,10 +53,10 @@ class AdminCmsRealm : AuthorizingRealm {
 ```
 
 ### Add a new AuthServiceProvider
+The AuthServiceProvider uses Hunt-Cache to cache all the authorization informations. 
 
 ```d
-class DicothAuthServiceProvider : AuthServiceProvider
-{
+class DicothAuthServiceProvider : AuthServiceProvider {
     override void register() {
         serviceContainer().register!(AuthorizingRealm, AdminCmsRealm).newInstance;
     }
@@ -66,4 +66,33 @@ class DicothAuthServiceProvider : AuthServiceProvider
 ### Register the AuthServiceProvider
 ```d
 app.register!DicothAuthServiceProvider; 
+```
+
+### Login
+```d
+// Retrieve the user's info from database
+User userModel = userRepository.findByEmail(username);
+
+// Generate a JWT token based on the username and password
+string checkSalt = generateUserPassword(password, userModel.salt);
+string tokenString = JwtUtil.sign(username, checkSalt);
+
+// Set the token to cookie
+Cookie sessionCookie = new Cookie("__auth_token__", tokenString, 86400);
+```
+
+### Authenticating in a Middleware
+```d
+    override Response onProcess(Request request, Response response) {
+        string sessionId = request.cookie("ShiroSessionId");
+        if(!sessionId.empty) {
+            Subject subject = SecurityUtils.newSubject(sessionId, request.host()); 
+            if(subject.isAuthenticated()) {
+                request.setAttribute(Subject.DEFAULT_NAME, cast(Object)subject);
+                return null;  
+            }
+        }
+
+        return new RedirectResponse(request, url("system.user.login", null, "admin"));
+    }
 ```
