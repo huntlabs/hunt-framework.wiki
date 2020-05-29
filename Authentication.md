@@ -2,7 +2,7 @@
 
 See https://github.com/dicoth/dicoth
 
-### Define a Realm for authorizing
+### Define a realm for authorization
 ```d
 class AdminCmsRealm : AuthorizingRealm {
     override
