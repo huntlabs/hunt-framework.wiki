@@ -25,8 +25,9 @@ queue.push("my-queue", cast(ubyte[])message);
 ```D
 string ChannelName = "my-queue";
 AbstractQueue queue  = messageQueue();
-queue.addListener(ChannelName, (ubyte[] message) {
-            string msg = cast(string)message;
-            writeln("Received message: %s", msg);
-        });
+queue.addListener(ChannelName, (ubyte[] message) 
+{
+   string msg = cast(string)message;
+   writeln("Received message: %s", msg);
+});
 ```
