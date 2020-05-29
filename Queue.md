@@ -1,5 +1,5 @@
 ### 1. General Queue
-> Support for RabbitMQ and the other Message queue based amqp2.0 protocal .
+> Support for RabbitMQ and the other MQ based amqp2.0 protocal .
 ### 2. Configuration
 > application.conf
 
