@@ -14,7 +14,7 @@ uint timeout = 15000;
 ### 3.How to use 
 1. producer
 
-```bash
+```D
 string message = "hello world";
 AbstractQueue queue  = messageQueue();
 queue.push("my-queue", cast(ubyte[])message);
@@ -22,7 +22,7 @@ queue.push("my-queue", cast(ubyte[])message);
 
 2. consumer
 
-```bash
+```D
 string ChannelName = "my-queue";
 AbstractQueue queue  = messageQueue();
 queue.addListener(ChannelName, (ubyte[] message) {
