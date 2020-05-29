@@ -1,6 +1,4 @@
-Role-based authorization implemented with Shiro and JWT
-
-See https://github.com/dicoth/dicoth
+To implement Role-based authorization with Shiro and JWT. See https://github.com/dicoth/dicoth.
 
 ### Define a realm for authorization
 ```d
