@@ -64,6 +64,8 @@ class DicothAuthServiceProvider : AuthServiceProvider {
 ```
 
 ### Register the AuthServiceProvider
+The user-defined AuthServiceProvider should be register at the main entrance of the application.
+
 ```d
 app.register!DicothAuthServiceProvider; 
 ```
@@ -83,18 +85,39 @@ Cookie sessionCookie = new Cookie("__auth_token__", tokenString, 86400);
 
 ### Authenticating in a Middleware
 ```d
-override Response onProcess(Request request, Response response) {
+override Response onProcess(Request request, Response response) {    
+    enum TokenHeader = "Bearer ";
+    string tokenString = request.header(HttpHeader.AUTHORIZATION);
+    tokenString = tokenString[TokenHeader.length .. $];
     string sessionId = request.cookie("ShiroSessionId");
     if(!sessionId.empty) {
         Subject subject = SecurityUtils.newSubject(sessionId, request.host()); 
+
+        try {
+            JwtToken token = new JwtToken(tokenString);
+            subject.login(token);
+        } catch (AuthenticationException e) {
+            warning(e);
+        } catch(Exception ex) {
+            warning(ex);
+        }     
+           
         if(subject.isAuthenticated()) {
+            // Set the authenticated user to the current request
             request.setAttribute(Subject.DEFAULT_NAME, cast(Object)subject);
             return null;  
         }
-    }
+
+        if (subject.hasRole("admin")) {
+            // do somthing
+        }
+
+        if (subject.isPermitted("delete")) {
+            // do somthing
+        }
 
     return new RedirectResponse(request, url("system.user.login", null, "admin"));
-}    
+} 
 ```
 
 ### Logout
