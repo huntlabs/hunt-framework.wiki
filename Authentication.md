@@ -83,16 +83,16 @@ Cookie sessionCookie = new Cookie("__auth_token__", tokenString, 86400);
 
 ### Authenticating in a Middleware
 ```d
-    override Response onProcess(Request request, Response response) {
-        string sessionId = request.cookie("ShiroSessionId");
-        if(!sessionId.empty) {
-            Subject subject = SecurityUtils.newSubject(sessionId, request.host()); 
-            if(subject.isAuthenticated()) {
-                request.setAttribute(Subject.DEFAULT_NAME, cast(Object)subject);
-                return null;  
-            }
+override Response onProcess(Request request, Response response) {
+    string sessionId = request.cookie("ShiroSessionId");
+    if(!sessionId.empty) {
+        Subject subject = SecurityUtils.newSubject(sessionId, request.host()); 
+        if(subject.isAuthenticated()) {
+            request.setAttribute(Subject.DEFAULT_NAME, cast(Object)subject);
+            return null;  
         }
-
-        return new RedirectResponse(request, url("system.user.login", null, "admin"));
     }
+
+    return new RedirectResponse(request, url("system.user.login", null, "admin"));
+}    
 ```
