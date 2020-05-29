@@ -3,9 +3,11 @@
 ### 2. Configuration
 > application.conf
 
-> bool enabled = false;
-`string host = "127.0.0.1";
+```bash
+bool enabled = false;
+string host = "127.0.0.1";
 string username = "guest";
 string password = "guest";
 ushort port = 5672;
-uint timeout = 15000;`
+uint timeout = 15000;
+```
