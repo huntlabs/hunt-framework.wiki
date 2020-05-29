@@ -1,4 +1,4 @@
-# Role-based authorization
+# Role-based authorization implemented with Shiro and JWT
 
 See https://github.com/dicoth/dicoth
 
