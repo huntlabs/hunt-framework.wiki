@@ -1,1 +1,1 @@
-queue amqp
+Amqp for hunt-framwork
