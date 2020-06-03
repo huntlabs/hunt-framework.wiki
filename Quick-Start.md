@@ -60,6 +60,12 @@ http.port = 8080
 GET    /    my.test
 ```
 
+## Add `executable` to your dub.json
+
+```json
+"targetType": "executable"
+```
+
 ## Build your project
 
 ```bash
