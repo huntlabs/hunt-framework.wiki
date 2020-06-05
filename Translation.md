@@ -32,5 +32,4 @@ writeln(trans("email.title"));                          // Print: 标题
 ```html
 <title>{{trans("title",app.name)}}</title>
 ```
-Translation
-[Example Line:74](https://github.com/huntlabs/hunt-examples/blob/master/website-basic/source/bootstrap.d)
+See the [demo](https://github.com/huntlabs/hunt-examples/blob/master/website-basic/views/default/home.dhtml).
