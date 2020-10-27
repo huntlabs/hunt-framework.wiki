@@ -5,9 +5,9 @@
     {
         string message;
 
-        if (request.hasFile("file1"))
+        if (request.hasFile("avatar"))
         {
-            auto file = request.file("file1");
+            auto file = request.file("avatar");
 
             if (file.isValid())
             {
@@ -16,13 +16,12 @@
                 // File extension: file.extension()
                 // File mimetype: file.mimeType()
 
-                if (file.store("uploads/myfile.zip"))
+                if (file.store("uploads/avatar.jpg"))
                 {
                     message = "upload is successed";
                 }
                 else
                 {
-
                     message = "save as error";
                 }
             }
